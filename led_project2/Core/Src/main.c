@@ -87,12 +87,15 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-  GPIO_InitTypeDef *pLed;
-  pLed->Mode = GPIO_MODE_OUTPUT_PP;
-  pLed->Speed = GPIO_SPEED_FREQ_MEDIUM;
-  pLed->Pin = GPIO_PIN_8;
+  // A struct, not an uninitialised pointer: writing through a pointer
+  // that points nowhere corrupts memory
+  GPIO_InitTypeDef led = {0};
+  led.Mode = GPIO_MODE_OUTPUT_PP;
+  led.Pull = GPIO_NOPULL;
+  led.Speed = GPIO_SPEED_FREQ_MEDIUM;
+  led.Pin = GPIO_PIN_8;
 
-  HAL_GPIO_Init (GPIOE, pLed);
+  HAL_GPIO_Init (GPIOE, &led);
 
   /* USER CODE END 2 */
 
